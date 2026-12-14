@@ -1,10 +1,21 @@
-# Secret resolution for remy-auth (fnox; values in the macOS keychain, never in this file).
-# Same item names as every joeblew999 repo (one Cloudflare account). Set with:
-#   fnox set -p keychain CLOUDFLARE_API_TOKEN <token>
-# (never omit `-p keychain`: without it the value is written here in plain text).
+# ── NodeWarden: written by `mise run vault:standardize` (nodewarden repo) ──
+# remy-auth's secrets live in NodeWarden, the joeblew999 vault; only their names are here.
+#   provider "shared"  = folder "Shared"  (secrets several projects use)
+#   provider "project" = folder "Remy Sport/Dev"  (this project's own)
+# Add or change a value: mise run vault:set NAME   (in the nodewarden repo)
+# Commands that need them get them through fnox: fnox exec -- <command>
+# ──────────────────────────────────────────────────────────────────────────
+
+# Same item names as every joeblew999 repo (one Cloudflare account).
 # Tasks that need more than Wrangler's login (AI Gateway, stored Workers Logs, AI Search tokens)
 # run through `fnox exec --`.
 
+
+[providers.shared]
+# Secrets several projects use: the "Shared" folder in NodeWarden.
+type = "bitwarden"
+profile = "NodeWarden"
+folder = "Shared"
 
 [providers.project]
 # This project's own secrets: the "Remy Sport/Dev" folder in NodeWarden.
