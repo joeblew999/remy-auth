@@ -1,6 +1,6 @@
 # Dependency majors: Fumadocs 17, Paraglide 3, the Cloudflare plugin, Puppeteer 26, Mermaid 13
 
-- **Status:** in-progress: every major in but Mermaid 13 (not a day old); the minimum-release-age exceptions go after 06:42 UTC
+- **Status:** in-progress: every major in and green on GitHub and Cloudflare (719fbd2); left: Mermaid 13 (a day old at 20:52 UTC 2026-12-17; item 17) and item 10
 - **Date:** 2026-12-17
 - **Owner / Reviewer:** the owner
 - **Executor:** Claude (owner, 2026-12-17: "you do it"), from this research
