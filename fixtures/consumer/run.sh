@@ -38,6 +38,7 @@ step pack
 #    stand-in registry (registry.mjs) serves where the scope's .npmrc points; then the fixture's own files over it
 #    (its finished package.json, docs, workspace and parts list: the blank app's, with a package it owns, its API and a
 #    part from the showcase; a unit check holds them to the blank app's), and the packed packages in its vendor/.
+#    No install by vp create (VP_SKIP_INSTALL, as upgrade.sh): the app installs in step 3, from vendor/.
 registryPort=$((preview + 300))
 tar -xzf "$out/vendor/create.tgz" -C "$out" package/package.json
 node "$root/fixtures/consumer/registry.mjs" "$registryPort" - "$out/package/package.json=$out/vendor/create.tgz" &
@@ -45,7 +46,7 @@ registry=$!
 trap 'kill "$registry" 2>/dev/null; rm -rf "$out"' EXIT
 mkdir -p "$out/new" && echo "@joeblew999:registry=http://127.0.0.1:$registryPort/" > "$out/new/.npmrc"
 for _ in $(seq 50); do curl -fs "http://127.0.0.1:$registryPort/@joeblew999%2fcreate" > /dev/null && break; sleep 0.1; done
-(cd "$out/new" && vp create "@joeblew999:app@$(node -p "require('$out/package/package.json').version")" --directory app \
+(cd "$out/new" && VP_SKIP_INSTALL=1 vp create "@joeblew999:app@$(node -p "require('$out/package/package.json').version")" --directory app \
   --no-interactive --no-git --no-agent --no-editor --no-hooks)
 mv "$out/new/app" "$out/app"
 cp -R fixtures/consumer/files/. "$out/app/"

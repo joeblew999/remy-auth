@@ -63,7 +63,8 @@ registry=$!
 for _ in $(seq 50); do curl -fs "http://127.0.0.1:$port/@joeblew999%2fremy-ui" > /dev/null && break; sleep 0.1; done
 # The app's own .npmrc names the stand-in for the scope (where a real app's names GitHub Packages): pnpm, and the
 # upgrade's vp create of the blank app, read it there.
-sed -i "s#^@joeblew999:registry=.*#@joeblew999:registry=http://127.0.0.1:$port/#" .npmrc
+# (sed -i with a suffix: the one form both GNU and macOS sed take.)
+sed -i.before "s#^@joeblew999:registry=.*#@joeblew999:registry=http://127.0.0.1:$port/#" .npmrc && rm .npmrc.before
 
 # 4. The upgrade, as projects.md says: an app on 0.17.0 or older installs the new command line first (its own cannot
 #    hand over); from 0.17.1 on, the upgrade alone.

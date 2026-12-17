@@ -93,6 +93,17 @@ export function remyDocs(
       return [
         // What this build is (`virtual:remy-build`): the docs Worker's /healthz answers with it, as an app's does.
         remyBuild({ root }),
+        // Fumadocs as this package has it, wherever it is imported from: the app's compiled pages and collections.ts
+        // import fumadocs-core and fumadocs-mdx's runtime, which must be the copies this package's plugin and pages
+        // are (one fumadocs-core, and the macro's runtime of the macro's version), whatever the app's docs install.
+        {
+          name: 'remy-docs-fumadocs',
+          enforce: 'pre',
+          resolveId(id, _importer, options) {
+            if (!/^fumadocs-(?:core|mdx)(?:\/|$)/.test(id)) return null;
+            return this.resolve(id, join(packageDocs, 'vite.ts'), { ...options, skipSelf: true });
+          },
+        },
         // Cloudflare's static-asset headers, the same for every app's docs: Vite names these files by their
         // content hash, so they never change; browsers may keep them for a year without asking again.
         {

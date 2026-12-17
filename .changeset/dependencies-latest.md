@@ -13,3 +13,7 @@ Paraglide compiles real message files on every build (`outputStructure: 'message
 and the blank app's generate task). The docs Worker's policy allows WebAssembly (`'wasm-unsafe-eval'`), which Fumadocs
 17's code highlighter needs; an app's policy is unchanged. One Zod for the whole workspace (an override), as
 Fumadocs takes it as a peer.
+
+The docs build takes Fumadocs (fumadocs-core, fumadocs-mdx's runtime) from the platform wherever an app's pages import
+it, so an app's docs list nothing new, and an app upgraded with an older fumadocs-mdx in its catalog still builds. Apps
+ship their browser scripts' source maps: Lighthouse 13.8 fails a first-party script of 500 KiB or more without one.

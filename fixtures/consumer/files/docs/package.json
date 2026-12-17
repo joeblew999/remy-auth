@@ -6,7 +6,6 @@
   "dependencies": {
     "@joeblew999/remy-fixture-contract": "workspace:*",
     "@joeblew999/remy-ui": "catalog:",
-    "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",
     "react": "catalog:"
   },
