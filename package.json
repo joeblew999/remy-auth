@@ -37,7 +37,8 @@
     "typescript": "catalog:",
     "unified": "catalog:",
     "vfile": "catalog:",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   },
   "devEngines": {
     "packageManager": {

@@ -15,6 +15,7 @@ Ship iOS and Android apps for `remy-auth` using **Capacitor** pointing at the li
 - **Current auth state (`apps/remy-auth/src/auth/options.ts`):** Only `emailOTP` (hashed OTP, no passwords), `admin`, and `tanstackStartCookies()` are configured. `socialProviders` are not configured yet.
 - **Session policy:** Cookie-based sessions (7 days, refreshed daily, `cookieCache: { enabled: false }`), rate limits stored in D1.
 - **Environment policy:** `apps/remy-auth/src/auth/environment.ts` governs dev/staging/prod behavior; unknown environments default to production with conveniences off.
+- **Related plan:** [Sign-in for every Remy app](./2026-12-17-sign-in-for-every-app.md) covers how other apps learn who is signed in; this plan's native Google/Apple sign-in builds on it.
 - **Secrets:** Managed via NodeWarden / `fnox.toml` and Wrangler Worker secrets (never committed).
 - **Contract-first API:** New backend endpoints (e.g., push device registration) belong in `packages/remy-auth-contract` (oRPC + OpenAPI) and D1 migrations under `apps/remy-auth/migrations/`.
 
@@ -27,6 +28,27 @@ Ship iOS and Android apps for `remy-auth` using **Capacitor** pointing at the li
 | Push notifications | `@capacitor/push-notifications` (APNs/FCM); register tokens per user in D1 via `remy-auth-contract`; send from Worker via `fetch` (FCM HTTP v1 / APNs JWT). |
 | Sharing | `@capacitor/share` for native iOS/Android share sheet. |
 | Location | `@capacitor/geolocation` for foreground GPS coordinates and permissions. |
+
+## Secrets (names only)
+
+Values live in NodeWarden (`mise run vault:set NAME` in the `nodewarden` repo) and are wired into `fnox.toml` + Wrangler Worker secrets (`wrangler.jsonc` / `wrangler secret put`). Never commit values.
+
+| Phase | Secret Name | NodeWarden Provider / Folder | Purpose |
+| --- | --- | --- | --- |
+| Existing | `BETTER_AUTH_SECRET` | `project` (`Remy Sport/Dev`) | Better Auth signing/hashing secret |
+| Phase 1 | `GOOGLE_CLIENT_ID` | `project` (`Remy Sport/Dev`) | Google OAuth web client ID |
+| Phase 1 | `GOOGLE_CLIENT_SECRET` | `project` (`Remy Sport/Dev`) | Google OAuth web client secret |
+| Phase 1 | `GOOGLE_IOS_CLIENT_ID` | `project` (`Remy Sport/Dev`) | Google iOS client ID (native ID-token verification) |
+| Phase 1 | `GOOGLE_ANDROID_CLIENT_ID` | `project` (`Remy Sport/Dev`) | Google Android client ID (native ID-token verification) |
+| Phase 1 | `APPLE_CLIENT_ID` | `project` (`Remy Sport/Dev`) | Apple Services ID (web Sign in with Apple) |
+| Phase 1 | `APPLE_CLIENT_SECRET` | `project` (`Remy Sport/Dev`) | Apple client secret JWT (generated from `.p8` key, Team ID, Key ID) |
+| Phase 1 | `APPLE_APP_BUNDLE_IDENTIFIER` | `project` (`Remy Sport/Dev`) | Native iOS bundle ID (`appBundleIdentifier` for Better Auth) |
+| Phase 3 | `APNS_AUTH_KEY` | `project` (`Remy Sport/Dev`) | Apple Push Notifications `.p8` private key |
+| Phase 3 | `APNS_KEY_ID` | `project` (`Remy Sport/Dev`) | APNs Key ID |
+| Phase 3 | `APNS_TEAM_ID` | `project` (`Remy Sport/Dev`) | Apple Developer Team ID |
+| Phase 3 | `FCM_SERVICE_ACCOUNT_JSON` | `project` (`Remy Sport/Dev`) | Firebase service account JSON for FCM HTTP v1 |
+
+Camera, Sharing, and Location require **no backend secrets**—only native iOS/Android permissions and plugins.
 
 ## Decisions Needed
 

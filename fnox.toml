@@ -10,7 +10,6 @@
 # Tasks that need more than Wrangler's login (AI Gateway, stored Workers Logs, AI Search tokens)
 # run through `fnox exec --`.
 
-
 [providers.shared]
 # Secrets several projects use: the "Shared" folder in NodeWarden.
 type = "bitwarden"
