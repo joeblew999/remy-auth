@@ -29,7 +29,8 @@ export async function llmsText(name: SiteName, splat = '', origin = '') {
   // Page links absolute, as the summary's and root llms.txt's are: the text is also read away from this host.
   if (slugs.join('/') === 'llms')
     return text(
-      (await site.llms.index(lang))
+      site.llms
+        .index(lang)
         .replace(/^(# .*\n)/, `$1\n${llmsSummary(name, origin)}\n`)
         .replace(/\]\(\//g, `](${origin}/`),
       'text/plain',
@@ -74,7 +75,7 @@ export async function ogImage(name: SiteName, splat = '') {
 // have no text: a page reads as its operations from the spec.
 type McpSource = { getPageByUrl(url: string): Page | undefined };
 type Page = { url: string; data: { title?: string } };
-type McpLlms = { index(): Promise<string>; page(page: never): Promise<string> };
+type McpLlms = { index(): string | Promise<string>; page(page: never): Promise<string> };
 type McpSearch = { search(query: string): Promise<{ url: string }[]> };
 
 const referenceLlms = {

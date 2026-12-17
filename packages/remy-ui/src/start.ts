@@ -28,7 +28,15 @@ export const requestContext = createMiddleware().server(({ request, next }) =>
  * scripts carry the nonce too, went out with no policy at all. A response whose headers are
  * immutable (a redirect made with Response.redirect) runs no script and keeps its own.
  */
-export const cspNonce = ({ enforced, reportPath }: { enforced: boolean; reportPath: string }) =>
+export const cspNonce = ({
+  enforced,
+  reportPath,
+  wasm = false,
+}: {
+  enforced: boolean;
+  reportPath: string;
+  wasm?: boolean;
+}) =>
   createMiddleware().server(async ({ next }) => {
     const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
     const result = await next({ context: { nonce } });
@@ -36,7 +44,7 @@ export const cspNonce = ({ enforced, reportPath }: { enforced: boolean; reportPa
       result.response.headers.set('Reporting-Endpoints', `csp="${reportPath}"`);
       result.response.headers.set(
         enforced ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only',
-        `script-src 'nonce-${nonce}' 'strict-dynamic' 'report-sample'; object-src 'none'; base-uri 'none'; report-uri ${reportPath}; report-to csp`,
+        `script-src 'nonce-${nonce}' 'strict-dynamic'${wasm ? " 'wasm-unsafe-eval'" : ''} 'report-sample'; object-src 'none'; base-uri 'none'; report-uri ${reportPath}; report-to csp`,
       );
     } catch (error) {
       if (!(error instanceof TypeError)) throw error;
@@ -83,7 +91,7 @@ export const startMiddleware = ({
   csp = { enforced: true, reportPath: '/csp-report' },
 }: {
   service: string;
-  csp?: { enforced: boolean; reportPath: string };
+  csp?: { enforced: boolean; reportPath: string; wasm?: boolean };
 }) => ({
   // Tuples, so Start infers each request's context (requestId, nonce) from them exactly.
   requestMiddleware: [requestContext, cspNonce(csp)] as const,

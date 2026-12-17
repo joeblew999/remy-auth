@@ -8,10 +8,8 @@
 // Packed (vite.config.ts), like paths.ts, so the shared checks (checks.ts) can import it too.
 import {
   locales,
-  strategy,
   defineCustomServerStrategy,
   defineCustomClientStrategy,
-  extractLocaleFromRequestWithStrategies,
   extractLocaleFromHeader,
   extractLocaleFromNavigator,
 } from '@joeblew999/remy-ui/runtime';
@@ -57,26 +55,12 @@ export function matchChinese(tags: readonly string[], available: readonly string
   return undefined;
 }
 
-// Paraglide's server runs custom strategies before all others (extractLocaleFromRequestAsync), so
-// the strategy steps aside whenever a strategy listed before it (the URL, the cookie) answers.
-const position = strategy.indexOf(chineseStrategy);
-const earlier = position < 0 ? [] : strategy.slice(0, position);
-function answeredEarlier(request: Request): boolean {
-  try {
-    extractLocaleFromRequestWithStrategies(request, earlier);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
+// Paraglide resolves strategies in their order on the server (since 3.3) and in the browser, so the URL and the
+// cookie already come first.
 defineCustomServerStrategy(chineseStrategy, {
   getLocale: (request) =>
-    request && !answeredEarlier(request)
-      ? matchChinese(acceptLanguageTags(request.headers.get('accept-language')))
-      : undefined,
+    request ? matchChinese(acceptLanguageTags(request.headers.get('accept-language'))) : undefined,
 });
-// The browser resolves strategies in their order, so the URL and the cookie already come first there.
 defineCustomClientStrategy(chineseStrategy, {
   getLocale: () => (typeof navigator === 'undefined' ? undefined : matchChinese(navigator.languages ?? [])),
   setLocale: () => {},

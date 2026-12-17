@@ -7,11 +7,14 @@ export const appCatalog: {
   outdir: string;
   emitTsDeclarations: boolean;
   emitGitIgnore: boolean;
+  outputStructure: 'message-modules';
   strategy: ['baseLocale'];
 } = {
   project: './project.inlang',
   outdir: './src/paraglide',
   emitTsDeclarations: true,
   emitGitIgnore: false,
+  // Real files on build too (Paraglide 3's plugin writes `virtual:` imports otherwise), as the generate task's CLI does.
+  outputStructure: 'message-modules',
   strategy: ['baseLocale'],
 };

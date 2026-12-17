@@ -12,6 +12,9 @@ export const options = {
   outdir: fileURLToPath(new URL('src/paraglide', here)),
   emitTsDeclarations: true,
   emitGitIgnore: false,
+  // Real files, one module per message, wherever they are built: Paraglide 3's Vite plugin otherwise writes `virtual:`
+  // imports on build, which Node (the checks, the docs Worker's build, the published package) cannot load.
+  outputStructure: 'message-modules',
   // A locale in the URL wins; otherwise a remembered choice, then Accept-Language or the
   // browser's languages, then the base locale. Paraglide's middleware and setLocale do the rest.
   // custom-chinese (src/matching.ts) reaches zh-TW from Traditional Chinese tags such as

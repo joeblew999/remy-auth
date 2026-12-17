@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ownSrc } from '../own.ts';
 import { visit } from 'unist-util-visit';
+import { replaceSource } from 'fumadocs-core/mdx-plugins/stringifier';
 import type { Plugin } from 'unified';
 import type { Root } from 'mdast';
 
@@ -48,6 +49,8 @@ export function remarkUiWords({ root, baseLocale = 'en' }: { root: string; baseL
       const word = catalog(lang)[key] ?? catalog(baseLocale)[key];
       if (typeof word !== 'string')
         throw new Error(`${file.path}: :ui[${key}] names no word in the app's catalog (messages/${baseLocale}.json)`);
+      // Fumadocs cuts each page's Markdown (.md, llms.txt, search) from its source: the word goes there too.
+      replaceSource(file, node, word);
       parent.children[index] = { type: 'text', value: word };
     });
   };

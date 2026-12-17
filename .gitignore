@@ -13,6 +13,7 @@ node_modules/
 dist/
 worker-configuration.d.ts
 /packages/remy-ui/src/paraglide/
+**/project.inlang/cache/
 test-results/
 playwright-report/
 *.tsbuildinfo

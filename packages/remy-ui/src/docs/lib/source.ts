@@ -1,5 +1,4 @@
 import { loader, llms } from 'fumadocs-core/source';
-import { openapiPlugin } from 'fumadocs-openapi/server';
 import { openapi } from './openapi';
 import { defineI18n } from 'fumadocs-core/i18n';
 import { createFromSource } from 'fumadocs-core/search/server';
@@ -55,7 +54,7 @@ export const sites = {
 export const reference = loader({
   baseUrl: '/reference',
   source: await openapi.staticSource({ meta: true }),
-  plugins: [openapiPlugin()],
+  plugins: [openapi.loaderPlugin()],
 });
 export const referenceSearch = createFromSource(reference);
 export type Site = (typeof sites)[SiteName];

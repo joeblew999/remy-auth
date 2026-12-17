@@ -641,7 +641,9 @@ export function performanceChecks({
       test(`${device}: ${path} meets Google's good thresholds`, async ({ baseURL }, testInfo) => {
         const { navigation, desktopConfig, generateReport } = await import('lighthouse');
         const { computeMedianRun } = await import('lighthouse/core/lib/median-run.js');
-        const lhrs: Parameters<typeof computeMedianRun>[0] = [];
+        // The runs as navigation returns them (computeMedianRun is generic since lighthouse 13.8: its parameter type is
+        // only what it reads).
+        const lhrs: NonNullable<Awaited<ReturnType<typeof navigation>>>['lhr'][] = [];
         for (let run = 0; run < runs; run++) {
           const page = await puppeteerBrowser.newPage();
           const result = await navigation(page, `${baseURL}${path}`, {
@@ -668,8 +670,12 @@ export function performanceChecks({
         });
         await testInfo.attach('performance.html', { body: generateReport(lhr, 'html'), contentType: 'text/html' });
         expect(lhr.finalDisplayedUrl).toBe(`${baseURL}${path}`);
-        const metrics = lhr.audits.metrics.details.items[0];
-        const score = lhr.categories.performance.score;
+        // The metrics audit's one item: every metric's value (Lighthouse types its details as any audit's could be).
+        const details = lhr.audits.metrics?.details as unknown as { items?: Record<string, number>[] } | undefined;
+        const metrics = details?.items?.[0];
+        if (!metrics) throw new Error(`${path}: Lighthouse's metrics audit gave no values`);
+        // A category that errored has no score: a failure, as a score of 0.
+        const score = lhr.categories.performance?.score ?? 0;
         const failures: string[] = [];
         if (score < limits.score) failures.push(`performance score ${score} < ${limits.score}`);
         if (metrics.largestContentfulPaint > limits.lcp)

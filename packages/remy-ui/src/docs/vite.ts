@@ -112,7 +112,8 @@ export function remyDocs(
         // (```mermaid), type tables from TypeScript (<auto-type-table>) and steps. GitHub's "default" code
         // themes keep 4.5:1 comment contrast on both backgrounds, which Lighthouse's accessibility audit requires.
         fumadocsMdx({
-          macro: { include: [join(root, 'collections.ts')] },
+          // A pattern relative to the project root (fumadocs-mdx 16 matches each file's path from there).
+          macro: { include: ['collections.ts'] },
           globalOptions: {
             mdxOptions: {
               remarkPlugins: (plugins) => [

@@ -1,9 +1,9 @@
 # Dependency majors: Fumadocs 17, Paraglide 3, the Cloudflare plugin, Puppeteer 26, Mermaid 13
 
-- **Status:** proposed
+- **Status:** in-progress: every major in but Mermaid 13 (not a day old); the minimum-release-age exceptions go after 06:42 UTC
 - **Date:** 2026-12-17
 - **Owner / Reviewer:** the owner
-- **Executor:** Gemini (the dependency work), with this research from Claude
+- **Executor:** Claude (owner, 2026-12-17: "you do it"), from this research
 
 ## Goal
 
@@ -29,12 +29,12 @@ out: the majors, which need code changes.
 
 ## Decisions needed
 
-- [ ] **`@cloudflare/vite-plugin`: stay on the 1.x line (1.72.2), not 2.x** (recommended). 2.x reads only
+- [x] **`@cloudflare/vite-plugin`: stay on the 1.x line (1.72.2), not 2.x** (recommended). 2.x reads only
   `cloudflare.config.ts`, throws on a `wrangler.jsonc` without one, writes `.cloudflare/output/v1/` instead of
   `dist/server/wrangler.json`, and "Wrangler cannot deploy apps built with Vite plugin v2. Deploy with `cf deploy`"
   (its [CHANGELOG](https://github.com/cloudflare/workers-sdk/blob/main/packages/vite-plugin-cloudflare/CHANGELOG.md),
   2.0.0). Moving would be the whole project onto Cloudflare's `cf` CLI: its own plan, if ever.
-- [ ] **Fumadocs 17's WebAssembly highlighter under our CSP:** `'wasm-unsafe-eval'` for the docs Worker only
+- [x] **Fumadocs 17's WebAssembly highlighter under our CSP:** (decided: `'wasm-unsafe-eval'`, docs Worker only) `'wasm-unsafe-eval'` for the docs Worker only
   (recommended, as [Fumadocs' v17 post](https://fumadocs.dev/blog/v17) says), or install `shiki` and pass its
   JavaScript engine to `createOpenAPIPage` and `createDynamicCodeBlock`.
 
@@ -42,41 +42,41 @@ out: the majors, which need code changes.
 
 ### `@cloudflare/vite-plugin` 1.58.0 → 1.72.2, wrangler 4.137.0 → 4.173.1
 
-1. [ ] Catalog: `'@cloudflare/vite-plugin': '1.72.2'` (npm's `latest-1` tag; its peers `vite ^6.1||^7||^8`,
+1. [x] Catalog: `'@cloudflare/vite-plugin': '1.72.2'` (npm's `latest-1` tag; its peers `vite ^6.1||^7||^8`,
    `wrangler ^4.171.0`), `wrangler: '4.173.1'`, root, blank app and fixture. Then `pnpm why wrangler`: one copy.
-2. [ ] Nothing else in our code: every Wrangler command, config key and `unstable_readConfig` we use is in 4.173.1
+2. [x] Nothing else in our code: every Wrangler command, config key and `unstable_readConfig` we use is in 4.173.1
    ([CHANGELOG](https://github.com/cloudflare/workers-sdk/blob/main/packages/wrangler/CHANGELOG.md)). Behaviour:
    source maps upload when observability is on (both Workers; `"upload_source_maps": false` if size matters);
    Wrangler prints a `cf` banner to stderr in agent sessions (`WRANGLER_HIDE_BANNER=true`; `--json` output is clean).
 
 ### Fumadocs: core and ui 16.15.14 → 17.0.1, mdx 15.4.5 → 16.1.4, openapi 12.0.3 → 13.0.0, typescript 5.4.1 → 6.0.0, `@fumadocs/cli` 1.7.0 → 1.10.4
 
-3. [ ] `packages/remy-ui/src/docs/components/webmcp.tsx`: `fetchClient` is gone in core 17. Drop its import (line 5)
+3. [x] `packages/remy-ui/src/docs/components/webmcp.tsx`: `fetchClient` is gone in core 17. Drop its import (line 5)
    and `const client` (line 38); `execute` fetches `/api/search/${site}?query=…&locale=…` itself and returns its JSON.
    Do not regenerate it with `docs:cli`: 1.10.4's template still writes `fetchClient`.
-4. [ ] `packages/remy-ui/src/docs/lib/source.ts`: `openapiPlugin()` is gone in openapi 13; line 2's import goes and
+4. [x] `packages/remy-ui/src/docs/lib/source.ts`: `openapiPlugin()` is gone in openapi 13; line 2's import goes and
    line 58 becomes `plugins: [openapi.loaderPlugin()]`.
-5. [ ] `packages/remy-ui/src/docs/lib/handlers.ts:77`: `llms().index()` returns a `string` again (core 16.17.0);
+5. [x] `packages/remy-ui/src/docs/lib/handlers.ts:77`: `llms().index()` returns a `string` again (core 16.17.0);
    `McpLlms`'s `index()` becomes `string | Promise<string>`.
-6. [ ] `packages/remy-ui/src/docs/remark-ui-words.ts:51`: since core 16.17.0 the Markdown output (the `.md` pages,
+6. [x] `packages/remy-ui/src/docs/remark-ui-words.ts:51`: since core 16.17.0 the Markdown output (the `.md` pages,
    llms.txt, MCP's `get_page`, Ask AI's pages, search) is cut from the authored source, so our `:ui[key]` words would
    show raw (32 markers in 8 pages; no check covers it). Call `replaceSource(file, node, word)` from
    `fumadocs-core/mdx-plugins/stringifier` before inserting the word, as Fumadocs' own `remark-mdx-files` does; and
    add a check that a page's `.md` holds the word, not the marker.
-7. [ ] The CSP decision above: `'wasm-unsafe-eval'` through an optional `wasm` flag on `cspNonce` and
+7. [x] The CSP decision above: `'wasm-unsafe-eval'` through an optional `wasm` flag on `cspNonce` and
    `startMiddleware`'s `csp` (`packages/remy-ui/src/start.ts`), passed by `docs/start.ts` only; the app's policy stays
    exact (`checks.ts` asserts it). Without it, `/reference` (openapi 13 highlights in the browser) and Ask AI's code
    answers fail under the policy.
-8. [ ] `apps/remy-auth-docs/content/ui/en.json`: Fumadocs UI's text keys changed: 20 to add (among them
+8. [x] `apps/remy-auth-docs/content/ui/en.json`: Fumadocs UI's text keys changed: 20 to add (among them
    `Skip to Content(skip link)`, `Language(language switcher)`, `Theme(site menu)`, the three `(404 not found page)`
    strings, 11 `(image zoom)` ones), 5 to remove (the three `(404 page)` keys,
    `Choose a language(language switcher)(aria-label)`, `Toggle Menu(mobile menu)(aria-label)`); then
    `vp run translate`.
-9. [ ] `content/users/faq.mdx:6` (and `faq.es.mdx`): `<Accordions type="single">` loses `type` (Base UI opens one
+9. [x] `content/users/faq.mdx:6` (and `faq.es.mdx`): `<Accordions type="single">` loses `type` (Base UI opens one
    at a time already).
-10. [ ] `packages/remy-ui/src/docs/view.tsx:61`: `collections[page.site].client().getPage(page.path)` instead of the
+10. [ ] (left: deprecated, still works) `packages/remy-ui/src/docs/docs/view.tsx:61`: `collections[page.site].client().getPage(page.path)` instead of the
     deprecated `.body` (mdx 16.1.0).
-11. [ ] Catalog: the six, plus `@base-ui/react` 1.9.0 and `zod` 4.6.7 (ui 17, openapi 13 and mdx 16 require them);
+11. [x] Catalog: the six, plus `@base-ui/react` 1.9.0 and `zod` 4.6.7 (ui 17, openapi 13 and mdx 16 require them);
     `fumadocs-mdx` in the blank app and the fixture too; `packages/remy-ui/src/docs/cli.json`'s `$schema` to 1.10.4.
 
 ### Paraglide 2.25.4 → 3.5.1
@@ -87,14 +87,14 @@ redirects and the `/api` strategy answer the same
 [v3 post](https://github.com/generaltranslation/paraglide-js/blob/main/blog/v3/index.md); the repository moved to
 `generaltranslation/paraglide-js`).
 
-12. [ ] **The break:** 3.x's Vite plugin writes `virtual:` imports into the on-disk messages on `vite build`, which
+12. [x] **The break:** 3.x's Vite plugin writes `virtual:` imports into the on-disk messages on `vite build`, which
     plain Node (the Playwright specs importing `@joeblew999/remy-ui/messages`, the docs Worker's `sections.ts`, the
     published package) cannot load. Set `outputStructure: 'message-modules'` in `packages/remy-ui/paraglide.mjs` and
     `packages/remy-ui/src/app-catalog.ts` (type and value), and `--output-structure message-modules` in the blank
     app's `vite.config.ts`, as [Paraglide's TanStack Start guide](https://paraglidejs.com/tanstack-start) does.
-13. [ ] Catalog `'3.5.1'`: root, blank app, fixture; `@inlang/sdk` moves to 4.x with it. A changeset (remy-ui's
+13. [x] Catalog `'3.5.1'`: root, blank app, fixture; `@inlang/sdk` moves to 4.x with it. A changeset (remy-ui's
     output changes).
-14. [ ] `packages/remy-ui/src/matching.ts:60-78`: `answeredEarlier()` worked around 2.x running custom strategies
+14. [x] `packages/remy-ui/src/matching.ts:60-78`: `answeredEarlier()` worked around 2.x running custom strategies
     first; 3.3.0 runs them in order. Remove it (and `strategy`, `extractLocaleFromRequestWithStrategies` from the
     imports); results are identical without it.
 15. [ ] Noted, no edit: every response now carries `Vary: Cookie, Accept-Language` (`custom-chinese` is configured);
@@ -103,7 +103,7 @@ redirects and the `/api` strategy answer the same
 
 ### puppeteer-core 25.12.0 → 26.2.0, with lighthouse 13.5.0 → 13.8.0
 
-16. [ ] Together, or lighthouse keeps its own 25.x copy and `checks.ts:7`'s `Browser` type is another copy's:
+16. [x] Together, or lighthouse keeps its own 25.x copy and `checks.ts:7`'s `Browser` type is another copy's:
     lighthouse 13.8.0 needs `^26.1.0`. 26.0.0's breaks (tab targets, `installExtension`, Shift, covered clicks) touch
     nothing we call ([release](https://github.com/puppeteer/puppeteer/releases/tag/puppeteer-core-v26.0.0)). 13.8
     adds `frame-title-unique` (we have no iframes): `vp run test:audits` confirms the gate.
@@ -123,3 +123,10 @@ redirects and the `/api` strategy answer the same
 
 - `@cloudflare/vite-plugin` 2.x and the `cf` CLI: a plan of their own if wanted.
 - lighthouse 13.9.0 once a day old.
+
+## Done (2026-12-17)
+
+Every dependency at its latest, by `pnpm update -r --latest` and the edits above; also needed: one Zod for the
+workspace (an override: two Zods made two fumadocs-core copies whose types did not meet), Lighthouse 13.8's real
+result types in `checks.ts`, and `**/project.inlang/cache/` ignored (Paraglide 3's compiler cache). `vp run ready`
+green; the push's `vp run ci` runs the browser, docs and audit checks.

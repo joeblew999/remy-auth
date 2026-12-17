@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@joeblew999/remy-ui": "catalog:",
+    "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",
     "react": "catalog:"
   },

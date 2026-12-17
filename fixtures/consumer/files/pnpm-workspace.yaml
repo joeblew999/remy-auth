@@ -6,32 +6,33 @@ packages:
   - packages/*
 
 catalog:
-  '@inlang/paraglide-js': '2.25.4'
-  mdast-util-to-markdown: '2.1.2'
-  '@tanstack/query-core': '5.103.2'
-  '@tanstack/react-query': '5.103.2'
+  '@inlang/paraglide-js': '3.5.1'
+  mdast-util-to-markdown: '2.2.6'
+  '@tanstack/query-core': '5.108.7'
+  '@tanstack/react-query': '5.108.7'
   '@joeblew999/remy-cli': 'file:./vendor/remy-cli.tgz'
   '@joeblew999/remy-showcase': 'file:./vendor/remy-showcase.tgz'
   '@joeblew999/remy-ui': 'file:./vendor/remy-ui.tgz'
   '@orpc/server': '2.0.0-beta.42'
-  '@playwright/test': '1.63.0'
-  '@tanstack/react-devtools': '0.10.13'
-  '@tanstack/react-query-devtools': '5.103.2'
-  '@tanstack/react-router': '1.170.39'
-  '@tanstack/react-router-devtools': '1.167.2'
-  '@tanstack/react-start': '1.168.58'
-  '@types/node': '26.6.2'
-  '@types/react': '19.3.0'
+  '@playwright/test': '1.66.0'
+  '@tanstack/react-devtools': '0.10.15'
+  '@tanstack/react-query-devtools': '5.108.7'
+  '@tanstack/react-router': '1.171.0'
+  '@tanstack/react-router-devtools': '1.167.5'
+  '@tanstack/react-start': '1.170.1'
+  '@types/node': '26.6.12'
+  '@types/react': '19.3.4'
   '@types/react-dom': '19.3.0'
-  fumadocs-mdx: '15.4.5'
+  fumadocs-core: '17.0.1'
+  fumadocs-mdx: '16.1.4'
   react: '19.3.1'
   react-dom: '19.3.1'
-  skills: '1.7.0'
+  skills: '1.11.0'
   '@vitest/coverage-v8': '5.1.2'
   vite-plus: '1.11.0'
   vite: 'npm:@voidzero-dev/vite-plus-core@8.4.4000'
   vitest: '5.1.2'
-  wrangler: '4.137.0'
+  wrangler: '4.173.1'
 
 # Vite is Vite Plus's core, everywhere.
 # One copy of each package that breaks when installed twice (remy-ui's remy.singleCopy), at the catalog's version,
@@ -40,23 +41,16 @@ overrides:
   '@joeblew999/remy-cli': 'file:./vendor/remy-cli.tgz'
   '@joeblew999/remy-showcase': 'file:./vendor/remy-showcase.tgz'
   '@joeblew999/remy-ui': 'file:./vendor/remy-ui.tgz'
-  mdast-util-to-markdown: 'catalog:'
-  '@tanstack/query-core': 'catalog:'
-  '@tanstack/react-query': 'catalog:'
-  '@tanstack/react-start': 'catalog:'
-  '@tanstack/react-router': 'catalog:'
+  mdast-util-to-markdown: '2.2.6'
+  '@tanstack/query-core': '5.108.7'
+  '@tanstack/react-query': '5.108.7'
+  '@tanstack/react-start': '1.170.1'
+  '@tanstack/react-router': '1.171.0'
   react-dom: 'catalog:'
   react: 'catalog:'
   vite@*: 'catalog:'
   # One Vitest, the one vp test runs (vp toolchain vitest); vp migrate moves it with vite-plus.
   vitest@*: 'catalog:'
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: '*'
-    vitest: '*'
 
 # The only packages whose install scripts run: esbuild's and workerd's binaries.
 allowBuilds:

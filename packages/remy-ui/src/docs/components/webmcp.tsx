@@ -2,7 +2,6 @@
 // language are props), and page URLs map to Markdown as the site serves it (/docs/es/formats.md).
 import { useEffect } from 'react';
 import { useRouter } from 'fumadocs-core/framework';
-import { fetchClient } from 'fumadocs-core/search/client/fetch';
 
 interface ModelContextTool<Input> {
   name: string;
@@ -35,7 +34,6 @@ export function WebMCP({ site, lang: locale }: { site: string; lang: string }) {
     if (!context) return;
     const controller = new AbortController();
     const options = { signal: controller.signal };
-    const client = fetchClient({ api: `/api/search/${site}`, locale });
 
     void context.registerTool(
       {
@@ -46,8 +44,14 @@ export function WebMCP({ site, lang: locale }: { site: string; lang: string }) {
           properties: { query: { type: 'string' } },
           required: ['query'],
         },
+        // The site's search API, as Fumadocs' own fetch client called it (removed in fumadocs-core 17).
         async execute({ query }: { query: string }) {
-          return client.search(query);
+          const url = new URL(`/api/search/${site}`, window.location.origin);
+          url.searchParams.set('query', query);
+          url.searchParams.set('locale', locale);
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(await response.text());
+          return response.json();
         },
       },
       options,

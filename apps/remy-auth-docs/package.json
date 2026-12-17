@@ -6,6 +6,7 @@
   "dependencies": {
     "@joeblew999/remy-auth-contract": "workspace:*",
     "@joeblew999/remy-ui": "workspace:*",
+    "fumadocs-core": "catalog:",
     "fumadocs-mdx": "catalog:",
     "react": "catalog:"
   },

@@ -47,7 +47,7 @@ export default defineConfig({
       // options of remy-ui's app-catalog.ts, which the app's Vite plugin uses) and the Worker's binding types.
       generate: {
         command: [
-          'paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations --no-emit-git-ignore',
+          'paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations --no-emit-git-ignore --output-structure message-modules',
           'wrangler types',
         ],
         dependsOn: ['docs#generate'],

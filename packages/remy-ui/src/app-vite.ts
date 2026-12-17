@@ -95,5 +95,8 @@ export function remyApp({
       ];
     }),
     server: { host: '127.0.0.1', port, strictPort: true },
+    // The browser's scripts with their source maps: Lighthouse's best-practices audit (valid-source-maps) fails a
+    // first-party script of 500 KiB or more without one, and the router's entry is larger. The code is public anyway.
+    environments: { client: { build: { sourcemap: true } } },
   });
 }
