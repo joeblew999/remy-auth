@@ -1,5 +1,6 @@
 // The docs Worker: @joeblew999/remy-ui's docs server (packages/remy-ui/src/docs) over this folder's content/ and
-// docs.config.ts. Cloudflare's Vite plugin builds it (vp run build), and Cloudflare's own Git build deploys main.
+// docs.config.ts. Cloudflare's Vite plugin builds it (vp run build), and Cloudflare's own Git build deploys main, and
+// every other branch as its Preview (pnpm wrangler preview).
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "remy-auth-docs",
@@ -9,12 +10,23 @@
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "vars": { "ENVIRONMENT": "production" },
   "assets": { "directory": "./dist/client" },
-  "preview_urls": false,
+  // A Preview's URL, as the app's (check:wrangler: on only with a previews block).
+  "preview_urls": true,
   // Ask AI: its AI Search instance and its rate limit (docs.config.ts's ask names the bucket and gateway too).
   "ai_search": [{ "binding": "DOCS_SEARCH", "instance_name": "remy-docs-pages" }],
   // The bucket Ask AI's index reads: the Worker writes its own pages there after each new version (publish.server.ts).
   "r2_buckets": [{ "binding": "DOCS_PAGES", "bucket_name": "remy-docs" }],
   "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "4281", "simple": { "limit": 10, "period": 60 } }],
+  // What every Preview gets instead of production's bindings, which it never inherits: staging, so it never writes
+  // Ask AI's bucket (server.ts publishes only in production); production's search and bucket, which it only reads,
+  // and a rate limit of its own, so a Preview's questions never use up production's.
+  "previews": {
+    "vars": { "ENVIRONMENT": "staging" },
+    "version_metadata": { "binding": "CF_VERSION_METADATA" },
+    "ai_search": [{ "binding": "DOCS_SEARCH", "instance_name": "remy-docs-pages" }],
+    "r2_buckets": [{ "binding": "DOCS_PAGES", "bucket_name": "remy-docs" }],
+    "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "4282", "simple": { "limit": 10, "period": 60 } }],
+  },
   // Working on answers (CLOUDFLARE_ENV=ask vp -C apps/remy-auth-docs dev): the same Worker locally, AI Search remote.
   // Never deployed.
   "env": {

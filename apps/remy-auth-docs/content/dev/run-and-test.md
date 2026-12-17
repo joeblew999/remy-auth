@@ -143,7 +143,7 @@ It's bloody confusing"). The words, one meaning each:
 | --- | --- | --- | --- |
 | **Deploy** | a new version of a Worker goes live at its address | a build that ends in `pnpm wrangler deploy` | the Worker's address |
 | **Production deploy** | `main` going live | every push to `main` (Cloudflare's Git build, Workers Builds) | `https://remy-auth.gedw99.workers.dev`, `https://remy-auth-docs.gedw99.workers.dev` |
-| **Preview** | a branch's own copy, with its own databases and the test sign-in (`wrangler.jsonc`'s `previews`, `ENVIRONMENT: "staging"`) | every push to any other branch (the same Git build, ending in `pnpm wrangler preview`) | `https://<branch>-remy-auth.gedw99.workers.dev` (a `/` in the branch becomes `-`) |
+| **Preview** | a branch's own copy, with its own databases and the test sign-in (`wrangler.jsonc`'s `previews`, `ENVIRONMENT: "staging"`) | every push to any other branch (the same Git build, ending in `pnpm wrangler preview`) | `https://<branch>-remy-auth.gedw99.workers.dev`, the docs' at `https://<branch>-remy-auth-docs.gedw99.workers.dev` (a `/` in the branch becomes `-`; the docs' Preview runs as staging, so it never writes Ask AI's index) |
 | **Rebuild** | one of those builds run again, for a commit already pushed | the Workers Builds API (the connector), or the dashboard's Retry | as above |
 
 - **Two Workers, one per app, each with its own Git build**, both at the repository's `main`: `remy-auth`

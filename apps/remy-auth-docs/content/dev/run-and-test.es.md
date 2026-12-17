@@ -1,7 +1,7 @@
 ---
 title: "Ejecutar, previsualizar y probar la app"
 description: "Un Cloudflare Worker sirve el sitio y la app; cómo ejecutarlo en local, previsualizarlo y probarlo contra destinos locales y remotos."
-translatedFrom: "d324c35e c82e5d5e fb07a321 d9d6a7c6 f7afc873 6b089ee9 90a87f8d fdbfb49e 4120a6b8 2355da95"
+translatedFrom: "d324c35e c82e5d5e fb07a321 d9d6a7c6 f7afc873 50d88fa9 90a87f8d fdbfb49e 4120a6b8 2355da95"
 ---
 
 :::note
@@ -144,7 +144,7 @@ It's bloody confusing"). Las palabras, con un solo significado cada una:
 | --- | --- | --- | --- |
 | **Deploy** | una versión nueva de un Worker pasa a estar en vivo en su dirección | una build que termina en `pnpm wrangler deploy` | la dirección del Worker |
 | **Deploy de producción** | `main` pasando a estar en vivo | cada push a `main` (la build de Git de Cloudflare, Workers Builds) | `https://remy-auth.gedw99.workers.dev`, `https://remy-auth-docs.gedw99.workers.dev` |
-| **Preview** | la copia propia de una rama, con sus propias bases de datos y el inicio de sesión de prueba (`previews` de `wrangler.jsonc`, `ENVIRONMENT: "staging"`) | cada push a cualquier otra rama (la misma build de Git, que termina en `pnpm wrangler preview`) | `https://<branch>-remy-auth.gedw99.workers.dev` (una `/` en la rama se convierte en `-`) |
+| **Preview** | la copia propia de una rama, con sus propias bases de datos y el inicio de sesión de prueba (`previews` de `wrangler.jsonc`, `ENVIRONMENT: "staging"`) | cada push a cualquier otra rama (la misma build de Git, que termina en `pnpm wrangler preview`) | `https://<branch>-remy-auth.gedw99.workers.dev`, la de los docs en `https://<branch>-remy-auth-docs.gedw99.workers.dev` (una `/` en la rama se convierte en `-`; la Preview de los docs se ejecuta como staging, así que nunca escribe el índice de Ask AI) |
 | **Rebuild** | una de esas builds ejecutada de nuevo, para un commit ya subido | la API de Workers Builds (el conector), o el Retry del dashboard | como arriba |
 
 - **Dos Workers, uno por app, cada uno con su propia build de Git**, ambos sobre el `main` del repositorio: `remy-auth`
