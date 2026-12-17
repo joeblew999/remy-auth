@@ -1,7 +1,7 @@
 ---
 title: "Proyectos: estructura, apps nuevas y publicación"
 description: "Qué guarda todo proyecto de Remy en el mismo lugar, cómo empezar una app nueva, la publicación de paquetes, las traducciones, Cloudflare y los planes. Todos los comandos están en Comandos."
-translatedFrom: "76024556 6f14d69f 485fc80a 191684ff 2ad319b2 335e995b de907ca6 5d426462"
+translatedFrom: "76024556 6f14d69f 485fc80a 191684ff 2ad319b2 335e995b de907ca6 f9a1ff2a"
 ---
 
 La herramienta es `remy` (y `remy-check`), los bins de `@joeblew999/remy-cli` (`packages/remy-cli/src`, un
@@ -250,6 +250,6 @@ Las credenciales vienen del login de Wrangler, o del llavero a través de fnox
 
 ### Planes [#plans]
 
-La regla de los planes ([cómo trabajamos](./how-we-work.md#plans)), igual en todos los proyectos: el trabajo abierto son los
-issues de GitHub del repositorio, uno por cada pieza de trabajo; una pieza terminada cierra su
-issue. Los de remy-auth: [issues](https://github.com/joeblew999/remy-auth/issues).
+La regla de los planes ([cómo trabajamos](./how-we-work.md#plans)), igual en todos los proyectos: el trabajo abierto está en la carpeta
+`plans/` del repositorio, un archivo por cada pieza de trabajo; una pieza terminada mueve su plan a `plans/done/`. Los de remy-auth:
+[plans](https://github.com/joeblew999/remy-auth/tree/main/plans).

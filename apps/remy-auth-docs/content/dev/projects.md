@@ -251,5 +251,5 @@ Credentials come from Wrangler's login, or from the keychain through fnox
 ### Plans
 
 The plans rule ([how we work](./how-we-work.md#plans)), the same in every project: open work is the repository's
-GitHub issues, one per piece of work; a finished piece closes its issue. remy-auth's:
-[issues](https://github.com/joeblew999/remy-auth/issues).
+`plans/` folder, one file per piece of work; a finished piece moves its plan to `plans/done/`. remy-auth's:
+[plans](https://github.com/joeblew999/remy-auth/tree/main/plans).

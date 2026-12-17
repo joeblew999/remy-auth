@@ -87,11 +87,12 @@ test("the blank app's catalog has the workspace's versions, so a new app install
   const entries = (file: string) =>
     Object.fromEntries(
       [
-        // The catalog only: what follows it (overrides, peer rules) is not a version list.
+        // The catalog only: what follows it (overrides, peer rules) is not a version list. A version quoted or
+        // not, as pnpm writes the catalog back unquoted when it updates it.
         ...readFileSync(file, 'utf8')
           .split('\ncatalog:\n')[1]!
           .split(/\n\S/)[0]!
-          .matchAll(/^ {2}['"]?([^'":]+)['"]?: ['"]([^'"]+)['"]$/gm),
+          .matchAll(/^ {2}['"]?([^'":]+)['"]?: ['"]?([^'"\s]+)['"]?$/gm),
       ].map((match) => [match[1]!, match[2]!]),
     );
   const ours = entries('pnpm-workspace.yaml');

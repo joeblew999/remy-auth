@@ -21,4 +21,4 @@ the docs Worker in [apps/remy-auth-docs/](apps/remy-auth-docs). The repository i
 `package.json`'s scripts compose them, and the command line they call is [packages/remy-cli](packages/remy-cli/src)
 (`remy`). Every command, generated from them: [COMMANDS.md](COMMANDS.md). Deploying is a push: Cloudflare builds `main`
 into production and every other branch into its Preview. Agents start at [apps/remy-auth-docs/content/dev/agents.md](apps/remy-auth-docs/content/dev/agents.md); open work is in
-[now.md](now.md); releases in [packages/remy-ui/CHANGELOG.md](packages/remy-ui/CHANGELOG.md).
+[plans/](plans) (one file per piece of work, [the rule](apps/remy-auth-docs/content/dev/how-we-work.md#plans)); releases in [packages/remy-ui/CHANGELOG.md](packages/remy-ui/CHANGELOG.md).

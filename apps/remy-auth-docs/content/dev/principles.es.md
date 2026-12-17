@@ -1,7 +1,7 @@
 ---
 title: "Arquitectura y principios de desarrollo"
 description: "Lo que el código debe ser: propiedad, una única fuente de verdad, gates de pruebas, código generado y decisiones del dueño."
-translatedFrom: "8e61490c 1774671b 5fc3afa1"
+translatedFrom: "8e61490c 1774671b bfca7892"
 ---
 
 Este documento es el dueño de lo que el código debe ser. Cómo trabajan las personas y los agentes día a día vive en
@@ -50,8 +50,9 @@ Este documento es el dueño de lo que el código debe ser. Cómo trabajan las pe
 
 ## Planes y roles [#plans-and-roles]
 
-Los planes son [issues de GitHub](https://github.com/joeblew999/remy-auth/issues), uno por cada trabajo.
-Lee el issue que cubre tu tarea antes de cambiar nada. Todo plan funciona con dos roles: el Reviewer
-define la aceptación, y el Executor implementa y verifica un hito acotado, y luego informa de
-las comprobaciones exactas ejecutadas, los archivos cambiados y las limitaciones. El issue de un plan se cierra solo después de
+Los planes son archivos de la carpeta [`plans/`](https://github.com/joeblew999/remy-auth/tree/main/plans) del repositorio, uno por cada trabajo
+([cómo trabajamos](./how-we-work.md#plans) incluye la estructura y la plantilla).
+Lee el plan que cubre tu tarea antes de cambiar nada. Todo plan funciona con dos roles: el Reviewer
+define la aceptación, y el Executor implementa y verifica un hito acotado, y luego informa, en el plan, de
+las comprobaciones exactas ejecutadas, los archivos cambiados y las limitaciones. Un plan pasa a `plans/done/` solo después de
 la implementación, sus comprobaciones requeridas y la aceptación del Reviewer.

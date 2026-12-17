@@ -1,7 +1,7 @@
 ---
 title: "Cómo trabajamos"
 description: "Cómo trabajan aquí las personas y los agentes: las herramientas del proyecto primero, encuestas antes de elegir herramientas, shadcn y TanStack, puertas de control, planes y traducciones."
-translatedFrom: "56df3445 507816d3 07baba6b c2d8f54e d8386d74 d1cef651 2c19b80c 20ea1d8b f3262ad2 d16df021 0ce59218 a37bfcc6 c8f062fe 9fbdc45b 94a10087 19f6274f 93ebb4e5 980904cb e25d8077"
+translatedFrom: "56df3445 507816d3 1b6fbddb c2d8f54e d8386d74 d1cef651 2c19b80c 20ea1d8b f3262ad2 d16df021 0ce59218 6499be2a c8f062fe 1b29b649 b395cc7e 19f6274f 93ebb4e5 980904cb e25d8077"
 ---
 
 Este documento es el dueño de cómo trabajan las personas y los agentes: los hábitos que ha pedido el
@@ -30,12 +30,12 @@ a ti mismo ni a los devs». Así que la regla es general, no solo para herramien
 - Un agente o desarrollador que note algo mal, lento, que falte o que haya quedado suelto (un paso que
   no espera nada, una comprobación que nadie ejecuta, una rama que nadie posee, un documento que dice
   algo que ya no es cierto) tiene dos opciones, ambas dentro del cambio en el que está: **arreglarlo**
-  cuando es pequeño, o **abrir un
-  [issue de GitHub](https://github.com/joeblew999/remy-auth/issues)** (qué se vio, dónde, y qué lo arreglaría). Mencionarlo solo en un chat o en un informe no es ninguna de las dos cosas.
-- **Todos se enteran a través de GitHub**: los issues son públicos, así que lo que una persona vio
-  llega a todos (`gh issue list` imprime los abiertos).
+  cuando es pequeño, o **escribirlo en un
+  [plan](https://github.com/joeblew999/remy-auth/tree/main/plans)** (qué se vio, dónde, y qué lo arreglaría), el plan del trabajo al que pertenece o uno nuevo ([planes](#plans)). Mencionarlo solo en un chat o en un informe no es ninguna de las dos cosas.
+- **Todos se enteran a través del repositorio**: un plan se comitea y se empuja con el cambio, así que lo que una persona vio
+  llega a todos (`ls plans/` lista los abiertos, cada uno con su estado arriba).
 - **«Hecho» es el final de una barrida, no de una lista.** Antes de decirlo: ramas y worktrees
-  (`git branch`, `git worktree list`), `pnpm wrangler deployments list`, `gh issue list`, una
+  (`git branch`, `git worktree list`), `pnpm wrangler deployments list`, los planes abiertos (`ls plans/`), una
   búsqueda de las palabras que el cambio retiró, la documentación que el cambio tocó. Muestra la barrida.
 
 ## Usa primero las herramientas propias del proyecto [#use-the-projects-own-tools-first]
@@ -206,10 +206,48 @@ El layout y los comandos están en [proyectos](./projects.md#translations).
 
 ## Planes [#plans]
 
-Propietario, 2026-09-26: «qué agobiante y frustrante es tener tantos planes basura». El trabajo abierto son
-[issues de GitHub](https://github.com/joeblew999/remy-auth/issues), uno por cada trabajo; las investigaciones, los análisis y las revisiones van en el issue al que
-sirven, no en uno propio. Un trabajo terminado cierra su issue (`Closes #N` en el commit), en el mismo commit
-que su código.
+Propietario, 2026-09-26: «qué agobiante y frustrante es tener tantos planes basura»; y 2026-12-17: «ahora estamos
+cambiando a usar planes», «no issues de GitHub». El trabajo abierto es la carpeta [`plans/`](https://github.com/joeblew999/remy-auth/tree/main/plans) del repositorio, un archivo por
+cada trabajo, igual en todos los proyectos; las investigaciones, los análisis y las revisiones van en el plan al que
+sirven, no en un archivo propio. Los roles están en [principios de desarrollo](./principles.md#plans-and-roles).
+
+- **Nombre:** `plans/YYYY-MM-DD-<slug>.md`, con la fecha del día en que el trabajo se escribió por primera vez.
+- **Estado**, arriba, uno de `proposed` (delimitado, a la espera de la aprobación del propietario o de una decisión abierta),
+  `in-progress`, `blocked` (a la espera de una decisión, una credencial o una corrección upstream: indica cuál) y `done`.
+- **Terminado:** las casillas del plan marcadas, su estado `done`, y el archivo movido a `plans/done/`, en el mismo commit
+  que su código, una vez que sus comprobaciones pasan.
+- **Un dato, un lugar:** un plan enlaza a la documentación, la configuración y el código que toca en lugar de copiarlos,
+  y la regla que un plan resuelve pasa a esta documentación. Ningún secreto, token ni credencial personal en un plan: el
+  repositorio es público.
+- Los issues de GitHub ya no son donde vive nuestro trabajo. Los cerrados se quedan como historial (las notas `issue #N` del código
+  apuntan a ellos); un issue que abre otra persona se responde pasándolo a un plan y cerrándolo con el enlace al plan.
+
+```markdown
+# <Title>
+
+- **Status:** proposed | in-progress | blocked | done
+- **Date:** YYYY-MM-DD
+- **Owner / Reviewer:** <name or role>
+- **Executor:** <agent or person>
+
+## Goal
+One short paragraph: what this achieves and why.
+
+## Context and constraints
+The facts, the decisions already taken and what must not change, each linked to where it lives.
+
+## Decisions needed
+- [ ] An open decision (none left once resolved; the answer recorded where it is used).
+
+## Tasks
+1. [ ] A concrete step, naming the exact files.
+
+## Verification
+The exact commands and the checks by hand that prove it is done.
+
+## Limitations and follow-ups
+What is known to be missing, and what is left for later plans.
+```
 
 ## Cuando el propietario delega decisiones [#when-the-owner-delegates-decisions]
 
@@ -231,7 +269,7 @@ Propietario, 2026-10-09: «El 95% del tiempo ha sido comprobar y el 5% codificar
 | Producción | un push a `main`: Cloudflare lo despliega | nadie; cada push a `main` sale en vivo | las builds de Git de Cloudflare (Workers Builds) construyen y despliegan la app y la documentación a partir de cada push a `main`, y el Preview de cada otra rama a partir de su propio push ([en Cloudflare](./run-and-test.md#on-cloudflare)); el Worker de la documentación da por sí mismo al índice de Ask AI las páginas nuevas, en la primera petición tras cada versión nueva | unos minutos tras el push |
 | Una publicación | `vp run release` | el propietario, o un agente a quien el propietario se lo pidió en esa sesión | `changeset version` (las versiones y los changelogs a partir de los changesets pendientes) → `node scripts/version.ts` (la app en blanco vuelve a fijarse) → `remy i18n check --strict` (traducciones completas) → `vp run ci` → `vp run new-app` → `vp run release:push` (el commit "Release vX.Y.Z", empujado a main); el job de release de GitHub publica cuando las comprobaciones del push y el test de new-app pasan allí (`vp run release:publish`: `changeset publish`), crea la etiqueta vX.Y.Z y la release de GitHub | ~5 min |
 
-GitHub ejecuta las comprobaciones en cada push a `main` (issue #43, propietario, 2026-10-18): el hook del push ejecuta antes `vp run ci` aquí, pero un hook se puede omitir, y la ejecución de GitHub no. Sus jobs son las partes de `vp run ci` en paralelo, más el test de new-app; el job de release se ejecuta después de ellos y solo cuando todos pasan, y publica lo nuevo (nada, tras la mayoría de los pushes). Las comprobaciones también se ejecutan para los pull requests de Dependabot y a mano (`gh workflow run ci.yml`). Cloudflare sigue desplegando un push de inmediato, sin esperarlas (los pasos posteriores del issue #43). Sin pull requests nuestros, auto-merge ni reglas de rama: `main` recibe el push.
+GitHub ejecuta las comprobaciones en cada push a `main` ([el plan de CI](https://github.com/joeblew999/remy-auth/blob/main/plans/2026-10-18-ci-checks-then-deploy.md), propietario, 2026-10-18): el hook del push ejecuta antes `vp run ci` aquí, pero un hook se puede omitir, y la ejecución de GitHub no. Sus jobs son las partes de `vp run ci` en paralelo, más el test de new-app; el job de release se ejecuta después de ellos y solo cuando todos pasan, y publica lo nuevo (nada, tras la mayoría de los pushes). Las comprobaciones también se ejecutan para los pull requests de Dependabot y a mano (`gh workflow run ci.yml`). Cloudflare sigue desplegando un push de inmediato, sin esperarlas (los pasos posteriores de [el plan de CI](https://github.com/joeblew999/remy-auth/blob/main/plans/2026-10-18-ci-checks-then-deploy.md)). Sin pull requests nuestros, auto-merge ni reglas de rama: `main` recibe el push.
 
 - **Quién ejecuta un paso está en la tabla, y nunca es una pregunta.** Un agente empuja su propio
   trabajo terminado a `main` sin preguntar: su push ejecutó antes `vp run ci`, y nada en rojo se empuja. La palabra del propietario es para una publicación, el único paso cuya columna así lo dice, y para el aprovisionamiento
@@ -296,10 +334,10 @@ porque todos nuestros repos van a usar esto».
   escribes los mismos comandos o recurres a un script descartable, se convierte en un comando del
   paquete (`packages/remy-cli/src`, para que cada app lo reciba) que llama a la herramienta que hace el
   trabajo: Wrangler, Playwright, gh, pnpm.
-- ¿No se encuentra ninguna herramienta? No escribas un script y sigas adelante. Abre un issue para hacer
+- ¿No se encuentra ninguna herramienta? No escribas un script y sigas adelante. Escribe un plan para hacer
   una encuesta
   ([elige herramientas por encuesta](#choose-tools-by-survey-not-by-first-find)). Los agentes
-  abren estos issues al encontrarse con tales cosas; el propietario no tiene que pedirlo.
+  escriben estos planes al encontrarse con tales cosas; el propietario no tiene que pedirlo.
 - Todo lo que es más que una línea de una herramienta es TypeScript: un comando de `remy`
   (`packages/remy-cli/src`, con type-check en cada comprobación) o, para lo que es propio de una app, un
   `scripts/*.ts` de esa app, nunca lógica en bash ni JavaScript sin tipos: lo que el compilador no

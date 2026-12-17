@@ -51,8 +51,9 @@ This document owns what the code must be. How people and agents work day to day 
 
 ## Plans and roles
 
-Plans are [GitHub issues](https://github.com/joeblew999/remy-auth/issues), one per piece of work.
-Read the issue covering your task before changing anything. Every plan works with two roles: the Reviewer
+Plans are files in the repository's [`plans/`](https://github.com/joeblew999/remy-auth/tree/main/plans) folder, one per piece of work
+([how we work](./how-we-work.md#plans) has the layout and the template).
+Read the plan covering your task before changing anything. Every plan works with two roles: the Reviewer
 defines acceptance, and the Executor implements and verifies a bounded milestone, then reports the
-exact checks run, the files changed and the limitations. A plan's issue closes only after
+exact checks run, the files changed and the limitations, in the plan. A plan moves to `plans/done/` only after
 implementation, its required checks and the Reviewer's acceptance.

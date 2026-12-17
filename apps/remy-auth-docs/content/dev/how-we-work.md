@@ -26,12 +26,13 @@ is general, not only for missing tools:
 
 - An agent or developer who notices anything wrong, slow, missing or left over (a step that waits
   for nothing, a check nobody runs, a branch nobody owns, a doc that says what is no longer true) has
-  two choices, both inside the change they are on: **fix it** when it is small, or **open a
-  [GitHub issue](https://github.com/joeblew999/remy-auth/issues)** (what was seen, where, and what would fix it). Mentioning it in a chat or a report alone is neither.
-- **Everyone hears it through GitHub**: the issues are public, so what one person saw reaches everyone
-  (`gh issue list` prints the open ones).
+  two choices, both inside the change they are on: **fix it** when it is small, or **write it into a
+  [plan](https://github.com/joeblew999/remy-auth/tree/main/plans)** (what was seen, where, and what would fix it), the plan of the work it belongs to or a new
+  one ([plans](#plans)). Mentioning it in a chat or a report alone is neither.
+- **Everyone hears it through the repository**: a plan is committed and pushed with the change, so what one person
+  saw reaches everyone (`ls plans/` lists the open ones, each with its status at the top).
 - **"Done" is the end of a sweep, not of a list.** Before saying it: branches and worktrees (`git branch`,
-  `git worktree list`), `pnpm wrangler deployments list`, `gh issue list`, a
+  `git worktree list`), `pnpm wrangler deployments list`, the open plans (`ls plans/`), a
   search for the words the change retired, the docs the change touched. Show the sweep.
 
 ## Use the project's own tools first
@@ -183,10 +184,48 @@ The layout and the commands are in [projects](./projects.md#translations).
 
 ## Plans
 
-Owner, 2026-09-26: "how overwhelming and frustrating it is to have so much garbage plans". Open work is
-[GitHub issues](https://github.com/joeblew999/remy-auth/issues), one per piece of work; research, analyses and reviews go into the issue they
-serve, not one of their own. A finished piece closes its issue (`Closes #N` in the commit), in the same commit
-as its code.
+Owner, 2026-09-26: "how overwhelming and frustrating it is to have so much garbage plans"; and 2026-12-17: "we are
+changing to use plans now", "not github issues". Open work is the repository's [`plans/`](https://github.com/joeblew999/remy-auth/tree/main/plans) folder, one file per
+piece of work, the same in every project; research, analyses and reviews go into the plan they serve, not a file of
+their own. The roles are in [development principles](./principles.md#plans-and-roles).
+
+- **Name:** `plans/YYYY-MM-DD-<slug>.md`, dated the day the work was first written down.
+- **Status**, at the top, one of `proposed` (scoped, waiting for the owner's approval or an open decision),
+  `in-progress`, `blocked` (waiting on a decision, a credential or an upstream fix: say which) and `done`.
+- **Finished:** the plan's boxes ticked, its status `done`, and the file moved to `plans/done/`, in the same commit
+  as its code, once its checks pass.
+- **One fact, one place:** a plan links to the docs, configuration and source it touches rather than copying them,
+  and the rule a plan settles moves into these docs. No secrets, tokens or personal credentials in a plan: the
+  repository is public.
+- GitHub issues are no longer where our work lives. The closed ones stay as history (the code's `issue #N` notes point
+  at them); an issue someone else opens is answered by moving it into a plan and closing it with the plan's link.
+
+```markdown
+# <Title>
+
+- **Status:** proposed | in-progress | blocked | done
+- **Date:** YYYY-MM-DD
+- **Owner / Reviewer:** <name or role>
+- **Executor:** <agent or person>
+
+## Goal
+One short paragraph: what this achieves and why.
+
+## Context and constraints
+The facts, the decisions already taken and what must not change, each linked to where it lives.
+
+## Decisions needed
+- [ ] An open decision (none left once resolved; the answer recorded where it is used).
+
+## Tasks
+1. [ ] A concrete step, naming the exact files.
+
+## Verification
+The exact commands and the checks by hand that prove it is done.
+
+## Limitations and follow-ups
+What is known to be missing, and what is left for later plans.
+```
 
 ## When the owner delegates decisions
 
@@ -220,11 +259,11 @@ its own ports (`PREVIEW_PORT`, `DOCS_PREVIEW_PORT`).
 | Production | a push to `main`: Cloudflare deploys it | nobody; every push to `main` goes live | Cloudflare's Git builds (Workers Builds) build and deploy the app and the docs from each push to `main`, and every other branch's Preview from its own push ([on Cloudflare](./run-and-test.md#on-cloudflare)); the docs Worker gives Ask AI's index its new pages itself, on the first request after each new version | a few minutes after the push |
 | A release | `vp run release` | the owner, or an agent the owner asked in that session | `changeset version` (the versions and changelogs from the pending changesets) → `node scripts/version.ts` (the blank app re-pinned) → `remy i18n check --strict` (translations complete) → `vp run ci` → `vp run new-app` → `vp run release:push` (the commit "Release vX.Y.Z", pushed to main); GitHub's release job publishes once the push's checks and new-app test pass there (`vp run release:publish`: `changeset publish`), tags vX.Y.Z and makes the GitHub release | ~5 min |
 
-GitHub runs the checks on every push to `main` (issue #43, owner, 2026-10-18): the push's hook runs `vp run ci` here
+GitHub runs the checks on every push to `main` ([the CI plan](https://github.com/joeblew999/remy-auth/blob/main/plans/2026-10-18-ci-checks-then-deploy.md), owner, 2026-10-18): the push's hook runs `vp run ci` here
 first, but a hook can be skipped, and GitHub's run cannot. Its jobs are the parts of `vp run ci` in parallel, plus the
 new-app test; the release job runs after them and only when they all pass, publishing what is new (nothing, after most
 pushes). The checks also run for Dependabot's pull requests, and by hand (`gh workflow run ci.yml`). Cloudflare still
-deploys a push at once, without waiting for them (issue #43's later steps). No pull requests of ours, auto-merge or
+deploys a push at once, without waiting for them ([the CI plan](https://github.com/joeblew999/remy-auth/blob/main/plans/2026-10-18-ci-checks-then-deploy.md)'s later steps). No pull requests of ours, auto-merge or
 branch rules: `main` takes the push.
 
 - **Who runs a step is in the table, and it is never a question.** An agent pushes its own
@@ -296,9 +335,9 @@ being turned into a mise task that uses a tool ... It's vital because all our re
 - Use judgement on everything done by hand, not only checks: the second time you type the same commands
   or reach for a throwaway script, it becomes a command of the package (`packages/remy-cli/src`, so every
   app gets it) that calls the tool that does the job: Wrangler, Playwright, gh, pnpm.
-- No tool found? Do not write a script and move on. Open an issue to survey for one
+- No tool found? Do not write a script and move on. Write a plan to survey for one
   ([choose tools by survey](#choose-tools-by-survey-not-by-first-find)). Agents
-  open these issues as they meet such things; the owner does not have to ask.
+  write these plans as they meet such things; the owner does not have to ask.
 - Anything more than one line of a tool is TypeScript: a command of `remy` (`packages/remy-cli/src`,
   type-checked on every check) or, for what is one app's own, a `scripts/*.ts` of that app, never
   bash logic or untyped JavaScript: what the compiler cannot see, an agent misses (owner, issue #9).

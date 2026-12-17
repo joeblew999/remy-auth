@@ -30,8 +30,8 @@ read those, not the translations beside them (`*.es.md`).
    rules there, not in agent memory.
 5. [Sign-in and permissions](./auth.md): the guard, the relation engine, `<Allowed>`, environments
    and mail: what every Remy app gets, and where remy-auth uses each itself.
-6. The [GitHub issue](https://github.com/joeblew999/remy-auth/issues) covering your
-   task, and its [Executor/Reviewer roles](./principles.md#plans-and-roles).
+6. The [plan](https://github.com/joeblew999/remy-auth/tree/main/plans) covering your task (`plans/`), and its
+   [Executor/Reviewer roles](./principles.md#plans-and-roles).
 
 Start with the standard commands (`git status`, `git log`, `gh run list`: what is going on) and
 [the project's own tools](./how-we-work.md#use-the-projects-own-tools-first), and finish through
