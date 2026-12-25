@@ -1,4 +1,4 @@
-# Secrets live in Remy Secrets (https://secrets.ubuntusoftware.net); only their names are here.
+# Secrets live in Remy Secrets (https://remy-secrets.ubuntusoftware.net); only their names are here.
 #   provider "shared"  = project "shared" / env "production"
 #   provider "project" = project "remy-auth" / env "production"
 # Run commands with secrets injected: fnox exec -- <command>
@@ -13,12 +13,12 @@ service = "sigillo-token"
 [providers.shared]
 type = "lua"
 plugin = "remy-secrets"
-options = { url = "https://secrets.ubuntusoftware.net", project = "shared", env = "production", token = { secret = "REMY_SECRETS_SHARED_TOKEN" } }
+options = { url = "https://remy-secrets.ubuntusoftware.net", project = "shared", env = "production", token = { secret = "REMY_SECRETS_SHARED_TOKEN" } }
 
 [providers.project]
 type = "lua"
 plugin = "remy-secrets"
-options = { url = "https://secrets.ubuntusoftware.net", project = "remy-auth", env = "production", token = { secret = "REMY_SECRETS_PROJECT_TOKEN" } }
+options = { url = "https://remy-secrets.ubuntusoftware.net", project = "remy-auth", env = "production", token = { secret = "REMY_SECRETS_PROJECT_TOKEN" } }
 
 # Commands that need them get them through fnox: fnox exec -- <command>
 
