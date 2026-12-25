@@ -1,28 +1,34 @@
-# ── NodeWarden: written by `mise run vault:standardize` (nodewarden repo) ──
-# remy-auth's secrets live in NodeWarden, the joeblew999 vault; only their names are here.
-#   provider "shared"  = folder "Shared"  (secrets several projects use)
-#   provider "project" = folder "Remy Sport/Dev"  (this project's own)
-# Add or change a value: mise run vault:set NAME   (in the nodewarden repo)
+# Secrets live in Remy Secrets (https://secrets.ubuntusoftware.net); only their names are here.
+#   provider "shared"  = project "shared" / env "production"
+#   provider "project" = project "remy-auth" / env "production"
+# Run commands with secrets injected: fnox exec -- <command>
+
+[plugins]
+remy-secrets = "joeblew999/remy-secrets"
+
+[providers.sigillo_keychain]
+type = "keychain"
+service = "sigillo-token"
+
+[providers.shared]
+type = "lua"
+plugin = "remy-secrets"
+options = { url = "https://secrets.ubuntusoftware.net", project = "shared", env = "production", token = { secret = "REMY_SECRETS_SHARED_TOKEN" } }
+
+[providers.project]
+type = "lua"
+plugin = "remy-secrets"
+options = { url = "https://secrets.ubuntusoftware.net", project = "remy-auth", env = "production", token = { secret = "REMY_SECRETS_PROJECT_TOKEN" } }
+
 # Commands that need them get them through fnox: fnox exec -- <command>
-# ──────────────────────────────────────────────────────────────────────────
 
 # Same item names as every joeblew999 repo (one Cloudflare account).
 # Tasks that need more than Wrangler's login (AI Gateway, stored Workers Logs, AI Search tokens)
 # run through `fnox exec --`.
 
-[providers.shared]
-# Secrets several projects use: the "Shared" folder in NodeWarden.
-type = "bitwarden"
-profile = "NodeWarden"
-folder = "Shared"
-
-[providers.project]
-# This project's own secrets: the "Remy Sport/Dev" folder in NodeWarden.
-type = "bitwarden"
-profile = "NodeWarden"
-folder = "Remy Sport/Dev"
-
 [secrets]
+REMY_SECRETS_SHARED_TOKEN = { provider = "sigillo_keychain", value = "shared", env = false }
+REMY_SECRETS_PROJECT_TOKEN = { provider = "sigillo_keychain", value = "remy-auth", env = false }
 CLOUDFLARE_API_TOKEN = { provider = "shared", value = "CLOUDFLARE_API_TOKEN" }
 CLOUDFLARE_ACCOUNT_ID = { provider = "shared", value = "CLOUDFLARE_ACCOUNT_ID" }
 
